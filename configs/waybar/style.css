@@ -1,4 +1,4 @@
-/* Ultimate Labwc Rice - waybar style
+/* Ultimate MangoWM Rice - waybar style
    Catppuccin Mocha palette */
 
 * {
@@ -26,7 +26,8 @@ window#waybar {
 
 #custom-launcher,
 #workspaces,
-#taskbar,
+#layout,
+#window,
 #clock,
 #idle_inhibitor,
 #pulseaudio,
@@ -51,7 +52,7 @@ window#waybar {
     background: #313244;
 }
 
-/* Workspaces */
+/* Mango tags */
 #workspaces button {
     padding: 0 6px;
     margin: 0 1px;
@@ -60,7 +61,15 @@ window#waybar {
     border-radius: 8px;
 }
 
-#workspaces button.focused,
+#workspaces button.hidden {
+    color: #45475a;
+    background: transparent;
+}
+
+#workspaces button.visible {
+    color: #cdd6f4;
+}
+
 #workspaces button.active {
     color: #1e1e2e;
     background: #cba6f7;
@@ -76,20 +85,25 @@ window#waybar {
     background: #f38ba8;
 }
 
-/* Taskbar */
-#taskbar button {
-    padding: 0 4px;
-    margin: 0 1px;
-    border-radius: 8px;
-    background: transparent;
+#workspaces button.overview {
+    color: #1e1e2e;
+    background: #f38ba8;
 }
 
-#taskbar button.active {
-    background: #313244;
+/* Active layout and focused window (Mango IPC modules) */
+#layout {
+    color: #89b4fa;
 }
 
-#taskbar button:hover {
-    background: #45475a;
+#window {
+    color: #a6e3a1;
+    max-width: 320px;
+}
+
+window#waybar.empty #window {
+    background: none;
+    margin: 0;
+    padding: 0;
 }
 
 #clock {

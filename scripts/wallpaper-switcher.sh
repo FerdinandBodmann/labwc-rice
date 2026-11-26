@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Ultimate Labwc Rice - wallpaper picker / setter
+# Ultimate MangoWM Rice - wallpaper picker / setter
 #
 # Usage:
 #   wallpaper-switcher              pick one (image previews in kitty, else fuzzel)
@@ -11,15 +11,15 @@
 #   wallpaper-switcher FILE         apply FILE directly
 #   wallpaper-switcher --dir DIR    also search DIR (repeatable)
 #
-# Extra directories can be listed in ~/.config/labwc/wallpaper-dirs.
-# Last selection is stored in $XDG_STATE_HOME/labwc/wallpaper (~/.local/state).
-# Set LW_WALLPAPER_MODE to override the swaybg scaling mode (fill/fit/stretch/
-# center/tile), default: fill.
+# Extra directories can be listed in ~/.config/mango/wallpaper-dirs.
+# Last selection is stored in $XDG_STATE_HOME/mango/wallpaper (~/.local/state).
+# Set MW_WALLPAPER_MODE to override the swaybg scaling mode (fill/fit/stretch/
+# center/tile); LW_WALLPAPER_MODE is still accepted for migration.
 
 set -u
 
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/labwc/wallpaper"
-MODE="${LW_WALLPAPER_MODE:-fill}"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/mango/wallpaper"
+MODE="${MW_WALLPAPER_MODE:-${LW_WALLPAPER_MODE:-fill}}"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 action="pick"
@@ -51,11 +51,11 @@ add_dir "${HOME}/Pictures/wallpapers"
 add_dir "${HOME}/Pictures"
 add_dir "${SCRIPT_DIR}/../wallpapers"        # the rice's own wallpapers/
 add_dir "/usr/share/backgrounds"
-if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/labwc/wallpaper-dirs" ]; then
+if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/mango/wallpaper-dirs" ]; then
     while IFS= read -r line; do
         case "$line" in ''|'#'*) continue ;; esac
         add_dir "${line/#\~/$HOME}"
-    done < "${XDG_CONFIG_HOME:-$HOME/.config}/labwc/wallpaper-dirs"
+    done < "${XDG_CONFIG_HOME:-$HOME/.config}/mango/wallpaper-dirs"
 fi
 for d in ${extra_dirs[@]+"${extra_dirs[@]}"}; do add_dir "$d"; done
 
@@ -127,14 +127,14 @@ pick() {
     if [ -z "$list" ]; then
         echo "wallpaper-switcher: no wallpapers found." >&2
         echo "Put images in ${HOME}/Pictures/Wallpapers, or add directories to" >&2
-        echo "${XDG_CONFIG_HOME:-$HOME/.config}/labwc/wallpaper-dirs" >&2
+        echo "${XDG_CONFIG_HOME:-$HOME/.config}/mango/wallpaper-dirs" >&2
         return 1
     fi
 
     # Not in a terminal that can draw images? Re-open ourselves in kitty so the
     # previews work when launched from a keybind or the desktop menu.
     if [ -z "${KITTY_WINDOW_ID:-}" ] && command -v kitty >/dev/null 2>&1; then
-        exec kitty --class lw-wallpaper -T "Wallpaper" \
+        exec kitty --class mw-wallpaper -T "Wallpaper" \
             -o initial_window_width=120c -o initial_window_height=36c \
             -e "$0" ${orig_args[@]+"${orig_args[@]}"}
     fi

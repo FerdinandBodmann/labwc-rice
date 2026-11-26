@@ -2,9 +2,30 @@
     "layer": "top",
     "position": "top",
     "height": 32,
-    "modules-left": ["wlr/workspaces", "hyprland/window"],
+    "modules-left": [
+        "custom/launcher",
+        "mango/workspaces",
+        "mango/layout",
+        "mango/window"
+    ],
     "modules-center": ["clock"],
     "modules-right": ["pulseaudio", "network", "battery", "tray"],
+    "custom/launcher": {
+        "format": "",
+        "on-click": "fuzzel"
+    },
+    "mango/workspaces": {
+        "format": "{icon}",
+        "hide-empty": false,
+        "on-click": "activate",
+        "on-click-right": "toggle"
+    },
+    "mango/layout": {
+        "format": "{}"
+    },
+    "mango/window": {
+        "format": "{}"
+    },
     "clock": {
         "format": "{:%H:%M %d/%m/%Y}"
     }

@@ -7,8 +7,9 @@
     "margin-right": 0,
     "modules-left": [
         "custom/launcher",
-        "ext/workspaces",
-        "wlr/taskbar"
+        "mango/workspaces",
+        "mango/layout",
+        "mango/window"
     ],
     "modules-center": [
         "clock"
@@ -27,18 +28,19 @@
         "tooltip": false,
         "on-click": "fuzzel"
     },
-    "ext/workspaces": {
-        "format": "{name}",
-        "on-click": "activate",
-        "sort-by-id": true
-    },
-    "wlr/taskbar": {
+    "mango/workspaces": {
         "format": "{icon}",
-        "icon-size": 16,
-        "tooltip-format": "{title}",
+        "hide-empty": false,
         "on-click": "activate",
-        "on-click-middle": "close",
-        "on-click-right": "minimize"
+        "on-click-right": "toggle",
+        "overview-label": "OVERVIEW"
+    },
+    "mango/layout": {
+        "format": "{}"
+    },
+    "mango/window": {
+        "format": "{}",
+        "icon-size": 16
     },
     "clock": {
         "format": "{:%a %d %b  %H:%M}",
